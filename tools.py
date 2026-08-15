@@ -1,7 +1,9 @@
 from langchain_core.tools import tool
-from tavily import TavilyClient
+from tavily import TavilyClien
 
-client = TavilyClient()
+from config import TAVILY_API_KEY
+
+client = TavilyClient(api_key=TAVILY_API_KEY)
 
 @tool   # This tells treat the following function as a tool that an AI agent can use
 def web_search(query: str) -> str:
@@ -13,7 +15,7 @@ def web_search(query: str) -> str:
 
     result = client.search(
         query=query,
-        max_results=5
+        max_results=2
     )
 
     summaries = []
@@ -56,5 +58,9 @@ def pricing_calculator(
 
     return (
         f"Total cost for {seats} users "
+        f"is ${total:.2f}"
+    ) cost for {seats} users "
+        f"is ${total:.2f}"
+    )cost for {seats} users "
         f"is ${total:.2f}"
     )
