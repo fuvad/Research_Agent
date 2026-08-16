@@ -1,5 +1,5 @@
 from langchain_core.tools import tool
-from tavily import TavilyClien
+from tavily import TavilyClient
 
 from config import TAVILY_API_KEY
 
@@ -41,26 +41,22 @@ def pricing_calculator(
             Number of users.
 
         -frequency:
-            monthly or annual
+            monthly or annually
     """
 
     if frequency not in [
         "monthly",
-        "annual",
+        "annually",
     ]:
-        return "Frequency must be monthly or annual."
+        return "Frequency must be monthly or annually."
 
     total = base_price * seats
 
-    if frequency == "annual":
+    if frequency == "annually":
         total *= 12
         total *= 0.85
 
     return (
         f"Total cost for {seats} users "
-        f"is ${total:.2f}"
-    ) cost for {seats} users "
-        f"is ${total:.2f}"
-    )cost for {seats} users "
         f"is ${total:.2f}"
     )
